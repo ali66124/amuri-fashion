@@ -1,0 +1,1142 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AMURI FASHION by Ali Amuri - Boutique de chaussures, vêtements et montres pour hommes et femmes.">
+  <title>AMURI FASHION | by Ali Amuri</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #124b3d;
+      --green-dark: #0b332b;
+      --cream: #f8f5ed;
+      --orange: #e78b55;
+      --ink: #202923;
+      --muted: #777f78;
+      --white: #ffffff;
+      --line: #e8e4da;
+      --shadow: 0 12px 35px rgba(24, 50, 40, .09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .announcement {
+      background: var(--green-dark);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    header {
+      background: rgba(248,245,237,.96);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 17px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand { line-height: 1.05; }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      color: var(--green);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .brand-by {
+      color: var(--orange);
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-top: 5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .cart-button {
+      border: 0;
+      background: var(--green);
+      color: white;
+      border-radius: 30px;
+      padding: 11px 17px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--orange);
+      color: white;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      margin-left: 5px;
+      font-size: 11px;
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 25px auto 55px;
+      padding: 0 5%;
+    }
+
+    .hero-inner {
+      min-height: 440px;
+      border-radius: 25px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(7,42,33,.91), rgba(7,42,33,.55), rgba(7,42,33,.08)),
+        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85') center/cover;
+      display: flex;
+      align-items: center;
+      padding: 55px;
+      color: white;
+    }
+
+    .hero-content { max-width: 550px; }
+    .eyebrow {
+      color: #f3b486;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.06;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #e5eee9;
+      line-height: 1.8;
+      max-width: 440px;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .primary-btn, .secondary-btn {
+      display: inline-block;
+      border-radius: 30px;
+      padding: 14px 22px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .primary-btn { background: var(--orange); color: white; }
+    .secondary-btn { border: 1px solid white; color: white; }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto 65px;
+      padding: 0 5%;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .section-kicker {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 4vw, 38px);
+      color: var(--green-dark);
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 45px;
+    }
+
+    .category-card {
+      min-height: 135px;
+      border-radius: 17px;
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--green);
+      transition: .2s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .category-icon { font-size: 28px; }
+    .category-card strong { font-size: 14px; }
+    .category-card small { color: var(--muted); margin-top: 4px; }
+
+    .shop-tools {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 22px 0;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      max-width: 380px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      outline: none;
+      background: white;
+    }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--green);
+      padding: 10px 15px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 19px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #eee9df;
+    }
+
+    .product-info { padding: 15px; }
+    .product-category {
+      color: var(--orange);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .product-name {
+      font-size: 15px;
+      margin: 7px 0;
+      color: var(--green-dark);
+    }
+
+    .product-description {
+      font-size: 11px;
+      color: var(--muted);
+      min-height: 30px;
+    }
+
+    .product-price {
+      margin: 13px 0;
+      font-weight: 800;
+      color: var(--green);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .product-price small {
+      display: block;
+      font-size: 12px;
+      color: #777f78;
+      font-weight: 600;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 25px;
+      padding: 12px;
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .add-btn:hover { background: var(--orange); }
+
+    .empty-products {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 35px;
+      color: var(--muted);
+    }
+
+    .about {
+      background: var(--green);
+      color: white;
+      border-radius: 22px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .about p {
+      color: #e0eae4;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .about-points {
+      display: grid;
+      gap: 13px;
+      font-size: 14px;
+    }
+
+    .contact {
+      text-align: center;
+      padding: 35px 20px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--green);
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .whatsapp-link {
+      display: inline-block;
+      background: #168b54;
+      color: white;
+      padding: 14px 23px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 800;
+      margin-top: 18px;
+    }
+
+    footer {
+      background: var(--green-dark);
+      color: #d8e2dc;
+      text-align: center;
+      padding: 28px 15px;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    footer strong { color: white; }
+
+    /* PANIER */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.48);
+      z-index: 50;
+    }
+
+    .overlay.show { display: block; }
+
+    .cart-panel {
+      position: fixed;
+      z-index: 60;
+      top: 0;
+      right: -460px;
+      width: min(440px, 100%);
+      height: 100%;
+      background: white;
+      box-shadow: -10px 0 40px rgba(0,0,0,.15);
+      transition: right .3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-panel.open { right: 0; }
+
+    .cart-header {
+      background: var(--green);
+      color: white;
+      padding: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header h2 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .close-cart {
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 28px;
+    }
+
+    .cart-items {
+      padding: 17px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 65px 1fr auto;
+      gap: 11px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-item img {
+      width: 65px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .cart-item h4 { font-size: 13px; margin-bottom: 5px; }
+    .cart-item p { color: var(--green); font-size: 12px; font-weight: 800; }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .quantity button {
+      width: 25px;
+      height: 25px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      border-radius: 50%;
+    }
+
+    .remove-btn {
+      border: 0;
+      background: transparent;
+      color: #bd4b3d;
+      font-size: 12px;
+    }
+
+    .cart-footer {
+      padding: 20px;
+      border-top: 1px solid var(--line);
+      background: var(--cream);
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--green-dark);
+    }
+
+    .total-line small {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 30px;
+      background: #168b54;
+      color: white;
+      padding: 15px;
+      margin-top: 15px;
+      font-weight: 800;
+    }
+
+    .clear-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: #a34d43;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 45px 15px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .mobile-cart {
+      display: none;
+    }
+
+    @media(max-width: 900px) {
+      .product-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .nav-links { gap: 13px; }
+      .categories { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width: 620px) {
+      .navbar { padding: 14px 4%; }
+      .brand-name { font-size: 20px; }
+      .nav-links { display: none; }
+      .hero { margin-top: 15px; padding: 0 4%; }
+      .hero-inner { min-height: 390px; padding: 27px; }
+      .hero h1 { font-size: 43px; }
+      .section { padding: 0 4%; margin-bottom: 48px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+      .product-image { height: 160px; }
+      .product-info { padding: 11px; }
+      .product-name { font-size: 13px; }
+      .product-description { font-size: 10px; }
+      .product-price { font-size: 13px; }
+      .product-price small { font-size: 10px; }
+      .add-btn { padding: 10px 5px; font-size: 11px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .about { grid-template-columns: 1fr; padding: 26px; }
+      .about h2 { font-size: 27px; }
+      .categories { gap: 10px; }
+      .category-card { min-height: 115px; padding: 15px; }
+      .mobile-cart { display: inline-block; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">
+    ✦ BIENVENUE CHEZ AMURI FASHION — L'ÉLÉGANCE À VOTRE PORTÉE ✦
+  </div>
+
+  <header>
+    <nav class="navbar">
+      <div class="brand">
+        <div class="brand-name">AMURI FASHION</div>
+        <div class="brand-by">by Ali Amuri</div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#categories">Catégories</a>
+        <a href="#boutique">Boutique</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <button class="cart-button" onclick="openCart()">
+        🛍️ Panier <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="eyebrow">Votre style, votre identité</div>
+          <h1>L'élégance commence ici.</h1>
+          <p>
+            Découvrez une collection de chaussures, vêtements et montres
+            sélectionnés pour accompagner votre style au quotidien.
+            La mode pour elle et pour lui.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#boutique">Découvrir la collection</a>
+            <a class="secondary-btn" href="#categories">Nos catégories</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">Explorez notre univers</div>
+          <h2 class="section-title">Nos catégories</h2>
+        </div>
+      </div>
+
+      <div class="categories">
+        <a class="category-card" href="#boutique" onclick="setCategory('Chaussures')">
+          <span class="category-icon">👟</span>
+          <div><strong>Chaussures</strong><br><small>Pour elle et pour lui</small></div>
+        </a>
+        <a class="category-card" href="#boutique" onclick="setCategory('Vêtements')">
+          <span class="category-icon">👕</span>
+          <div><strong>Vêtements</strong><br><small>Style et confort</small></div>
+        </a>
+        <a class="category-card" href="#boutique" onclick="setCategory('Montres')">
+          <span class="category-icon">⌚</span>
+          <div><strong>Montres</strong><br><small>L'élégance au poignet</small></div>
+        </a>
+        <a class="category-card" href="#boutique" onclick="setCategory('Tous')">
+          <span class="category-icon">✨</span>
+          <div><strong>Toute la collection</strong><br><small>Voir tous les articles</small></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="boutique">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">La sélection AMURI</div>
+          <h2 class="section-title">Notre boutique</h2>
+        </div>
+        <div id="productCount" style="color:#777;font-size:12px"></div>
+      </div>
+
+      <div class="shop-tools">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Rechercher un article..." oninput="renderProducts()">
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" onclick="setCategory('Tous')">Tout</button>
+          <button class="filter-btn" onclick="setCategory('Chaussures')">Chaussures</button>
+          <button class="filter-btn" onclick="setCategory('Vêtements')">Vêtements</button>
+          <button class="filter-btn" onclick="setCategory('Montres')">Montres</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="about">
+        <div>
+          <div class="eyebrow">À propos de nous</div>
+          <h2>Le style qui vous ressemble.</h2>
+          <p>
+            AMURI FASHION est une boutique dédiée à la mode masculine et
+            féminine. Notre objectif est de vous proposer des articles
+            élégants pour toutes les occasions, avec une expérience de
+            commande simple et pratique.
+          </p>
+        </div>
+        <div class="about-points">
+          <div>✓ Collections pour hommes et femmes</div>
+          <div>✓ Prix affichés en dollars et en FBu</div>
+          <div>✓ Commande directe par WhatsApp</div>
+          <div>✓ Panier pratique et facile à utiliser</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact">
+        <div class="section-kicker">Nous sommes à votre écoute</div>
+        <h2>Une question ou une commande ?</h2>
+        <p style="color:#777;line-height:1.8">
+          Contactez AMURI FASHION directement sur WhatsApp.
+        </p>
+        <a class="whatsapp-link"
+           href="https://wa.me/25766876623?text=Bonjour%20AMURI%20FASHION%2C%20je%20souhaite%20avoir%20des%20informations."
+           target="_blank" rel="noopener">
+          WhatsApp : +257 66876623
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>AMURI FASHION — by Ali Amuri</strong><br>
+    Chaussures • Vêtements • Montres<br>
+    WhatsApp : +257 66876623<br>
+    © 2026 AMURI FASHION. Tous droits réservés.
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>Votre panier</h2>
+      <button class="close-cart" onclick="closeCart()" aria-label="Fermer">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <div class="total-line">
+        <span>Total en dollars</span>
+        <span id="totalUSD">$0.00</span>
+      </div>
+      <div class="total-line">
+        <small>Total en FBu</small>
+        <small id="totalFBu">0 FBu</small>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">
+        Commander sur WhatsApp
+      </button>
+      <button class="clear-btn" onclick="clearCart()">Vider le panier</button>
+    </div>
+  </aside>
+
+  <script>
+    // PARAMÈTRES DE LA BOUTIQUE
+    const WHATSAPP_NUMBER = "25766876623";
+    const RATE = 6435; // Taux de démonstration : 1 USD = 6 435 FBu
+
+    // CATALOGUE DE DÉMONSTRATION
+    const products = [
+      {
+        id: 1, name: "Sneakers Urban Homme", category: "Chaussures",
+        audience: "Homme", price: 35,
+        description: "Chaussures modernes et confortables.",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2, name: "Sneakers Élégance Femme", category: "Chaussures",
+        audience: "Femme", price: 38,
+        description: "Un style tendance pour chaque jour.",
+        image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3, name: "Chaussures classiques", category: "Chaussures",
+        audience: "Homme", price: 42,
+        description: "Parfaites pour les occasions élégantes.",
+        image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4, name: "Sandales Chic", category: "Chaussures",
+        audience: "Femme", price: 25,
+        description: "Légères, simples et élégantes.",
+        image: "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5, name: "Baskets Sport", category: "Chaussures",
+        audience: "Homme", price: 32,
+        description: "Pour un look sportif et dynamique.",
+        image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6, name: "Escarpins Élégants", category: "Chaussures",
+        audience: "Femme", price: 40,
+        description: "Une touche raffinée pour vos sorties.",
+        image: "https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 7, name: "T-shirt Premium", category: "Vêtements",
+        audience: "Homme", price: 18,
+        description: "Un essentiel confortable et tendance.",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8, name: "Robe Élégante", category: "Vêtements",
+        audience: "Femme", price: 32,
+        description: "Une robe pour vos moments spéciaux.",
+        image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 9, name: "Chemise Homme", category: "Vêtements",
+        audience: "Homme", price: 27,
+        description: "Une coupe élégante et polyvalente.",
+        image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 10, name: "Ensemble Femme", category: "Vêtements",
+        audience: "Femme", price: 45,
+        description: "Un ensemble moderne et raffiné.",
+        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 11, name: "Jean Homme", category: "Vêtements",
+        audience: "Homme", price: 30,
+        description: "Le jean idéal pour votre quotidien.",
+        image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 12, name: "Sac et look Femme", category: "Vêtements",
+        audience: "Femme", price: 36,
+        description: "Une inspiration mode pour vos sorties.",
+        image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 13, name: "Montre Classique", category: "Montres",
+        audience: "Homme", price: 45,
+        description: "Un design sobre et intemporel.",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 14, name: "Montre Élégante Femme", category: "Montres",
+        audience: "Femme", price: 42,
+        description: "Une montre délicate et raffinée.",
+        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 15, name: "Montre Sport Homme", category: "Montres",
+        audience: "Homme", price: 50,
+        description: "Un style sportif et moderne.",
+        image: "https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 16, name: "Montre Dorée Femme", category: "Montres",
+        audience: "Femme", price: 55,
+        description: "Une finition dorée pleine de charme.",
+        image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 17, name: "Polo Homme", category: "Vêtements",
+        audience: "Homme", price: 22,
+        description: "Confort et élégance au quotidien.",
+        image: "https://images.unsplash.com/photo-1625910513413-5fc4e5f2d7d5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 18, name: "Blouse Femme", category: "Vêtements",
+        audience: "Femme", price: 24,
+        description: "Une blouse simple et chic.",
+        image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 19, name: "Mocassins Homme", category: "Chaussures",
+        audience: "Homme", price: 39,
+        description: "Un modèle classique et polyvalent.",
+        image: "https://images.unsplash.com/photo-1531310197839-ccf54634509e?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 20, name: "Ballerines Femme", category: "Chaussures",
+        audience: "Femme", price: 28,
+        description: "Légères et agréables à porter.",
+        image: "https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 21, name: "Veste Homme", category: "Vêtements",
+        audience: "Homme", price: 48,
+        description: "Une veste pour un look affirmé.",
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 22, name: "Veste Femme", category: "Vêtements",
+        audience: "Femme", price: 46,
+        description: "Une pièce élégante et moderne.",
+        image: "https://images.unsplash.com/photo-1548624149-fd1c7b5c9f7b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 23, name: "Montre Minimaliste", category: "Montres",
+        audience: "Homme", price: 37,
+        description: "Un style discret et contemporain.",
+        image: "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 24, name: "Montre Fashion", category: "Montres",
+        audience: "Femme", price: 39,
+        description: "Une touche de style à votre poignet.",
+        image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    let currentCategory = "Tous";
+    let cart = [];
+
+    // FORMATS DES PRIX
+    function formatUSD(value) {
+      return "$" + value.toFixed(2);
+    }
+
+    function formatFBu(value) {
+      return Math.round(value).toLocaleString("fr-FR") + " FBu";
+    }
+
+    // AFFICHER LES PRODUITS
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const search = document.getElementById("searchInput").value.toLowerCase();
+
+      const filtered = products.filter(product => {
+        const categoryMatch = currentCategory === "Tous" || product.category === currentCategory;
+        const searchMatch = (product.name + " " + product.audience + " " + product.description)
+          .toLowerCase().includes(search);
+        return categoryMatch && searchMatch;
+      });
+
+      document.getElementById("productCount").textContent =
+        filtered.length + " article(s)";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-products">Aucun produit trouvé. Essayez une autre recherche.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="product-card">
+          <img class="product-image"
+               src="${product.image}"
+               alt="${product.name}"
+               loading="lazy"
+               onerror="this.src='https://placehold.co/600x500/f1eee5/124b3d?text=AMURI+FASHION'">
+          <div class="product-info">
+            <div class="product-category">${product.category} · ${product.audience}</div>
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="product-price">
+              ${formatUSD(product.price)}
+              <small>${formatFBu(product.price * RATE)}</small>
+            </div>
+            <button class="add-btn" onclick="addToCart(${product.id})">
+              + Ajouter au panier
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // FILTRER PAR CATÉGORIE
+    function setCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll(".filter-btn").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.textContent.trim() === (category === "Tous" ? "Tout" : category)
+        );
+      });
+      renderProducts();
+    }
+
+    // AJOUTER AU PANIER
+    function addToCart(id) {
+      const product = products.find(item => item.id === id);
+      const existing = cart.find(item => item.id === id);
+
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+
+      saveCart();
+      renderCart();
+      openCart();
+    }
+
+    // MODIFIER LA QUANTITÉ
+    function changeQuantity(id, amount) {
+      const item = cart.find(product => product.id === id);
+      if (!item) return;
+
+      item.quantity += amount;
+      if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== id);
+      }
+
+      saveCart();
+      renderCart();
+    }
+
+    // SUPPRIMER UN ARTICLE
+    function removeItem(id) {
+      cart = cart.filter(product => product.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    // SAUVEGARDER LE PANIER SUR LE TÉLÉPHONE
+    function saveCart() {
+      try {
+        localStorage.setItem("amuriFashionCart", JSON.stringify(cart));
+      } catch (error) {
+        // Le panier continue de fonctionner pendant la visite.
+      }
+    }
+
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("amuriFashionCart") || "[]");
+        if (Array.isArray(saved)) cart = saved;
+      } catch (error) {
+        cart = [];
+      }
+    }
+
+    // AFFICHER LE PANIER
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("totalUSD").textContent = formatUSD(total);
+      document.getElementById("totalFBu").textContent = formatFBu(total * RATE);
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="cart-empty">
+            <div style="font-size:42px">🛍️</div>
+            <strong>Votre panier est vide.</strong><br>
+            Ajoutez vos articles préférés pour commencer.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div>
+            <h4>${item.name}</h4>
+            <p>${formatUSD(item.price)} · ${formatFBu(item.price * RATE)}</p>
+            <div class="quantity">
+              <button onclick="changeQuantity(${item.id}, -1)">−</button>
+              <strong>${item.quantity}</strong>
+              <button onclick="changeQuantity(${item.id}, 1)">+</button>
+            </div>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${item.id})">Retirer</button>
+        </div>
+      `).join("");
+    }
+
+    // OUVRIR / FERMER LE PANIER
+    function openCart() {
+      document.getElementById("cartPanel").classList.add("open");
+      document.getElementById("overlay").classList.add("show");
+    }
+
+    function closeCart() {
+      document.getElementById("cartPanel").classList.remove("open");
+      document.getElementById("overlay").classList.remove("show");
+    }
+
+    // VIDER LE PANIER
+    function clearCart() {
+      if (!cart.length) return;
+      if (confirm("Voulez-vous vraiment vider le panier ?")) {
+        cart = [];
+        saveCart();
+        renderCart();
+      }
+    }
+
+    // ENVOYER LA COMMANDE SUR WHATSAPP
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Votre panier est vide. Ajoutez d'abord un article.");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      let message = "Bonjour AMURI FASHION - by Ali Amuri !\n";
+      message += "Je souhaite passer cette commande :\n\n";
+
+      cart.forEach(item => {
+        message += "• " + item.name + " (" + item.audience + ")";
+        message += "\n  Quantité : " + item.quantity;
+        message += "\n  Prix : " + formatUSD(item.price * item.quantity);
+        message += " / " + formatFBu(item.price * item.quantity * RATE) + "\n\n";
+      });
+
+      message += "TOTAL : " + formatUSD(total);
+      message += " / " + formatFBu(total * RATE) + "\n\n";
+      message += "Merci de me confirmer la disponibilité des articles et les modalités de livraison.";
+
+      const whatsappURL = "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank");
+    }
+
+    // INITIALISATION
+    loadCart();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
